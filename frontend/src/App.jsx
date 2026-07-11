@@ -16,10 +16,12 @@ function App() {
           <Route path="/" element={<Navigate to="/login" />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route element={<ProtectedRoute />}>
+          <Route element={<ProtectedRoute allowedRoles={['student']} />}>
             <Route path="/student" element={<StudentDashboard />} />
-            <Route path="/teacher" element={<TeacherDashboard />} />
             <Route path="/assignments/:id" element={<AssignmentDetails />} />
+          </Route>
+          <Route element={<ProtectedRoute allowedRoles={['teacher']} />}>
+            <Route path="/teacher" element={<TeacherDashboard />} />
           </Route>
           <Route path="*" element={<div className="text-center mt-5">Page not found</div>} />
         </Routes>

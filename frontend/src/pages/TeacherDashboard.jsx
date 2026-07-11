@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, BookOpen, Clock, FileText, CheckCircle, Award, ShieldAlert, AlertCircle, Edit, Trash2, ExternalLink, MessageSquare } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
-import api from '../services/api';
+import api, { API_BASE_URL } from '../services/api';
 
 const TeacherDashboard = () => {
   const [assignments, setAssignments] = useState([]);
@@ -295,7 +295,7 @@ const TeacherDashboard = () => {
                             <div className="d-flex gap-2">
                               {submission.fileUrl && (
                                 <a
-                                  href={`http://localhost:5000${submission.fileUrl}`}
+                                  href={`${API_BASE_URL}${submission.fileUrl}`}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 rounded-3"
@@ -358,7 +358,7 @@ const TeacherDashboard = () => {
                       <span className="text-secondary small d-block">Submitted by: {activeSubmission.student?.name}</span>
                       {activeSubmission.fileUrl && (
                         <a
-                          href={`http://localhost:5000${activeSubmission.fileUrl}`}
+                          href={`${API_BASE_URL}${activeSubmission.fileUrl}`}
                           target="_blank"
                           rel="noreferrer"
                           className="btn btn-link p-0 small text-decoration-none mt-1 d-inline-flex align-items-center gap-1"

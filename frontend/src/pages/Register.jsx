@@ -180,19 +180,22 @@ const Register = () => {
               </div>
             </div>
 
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              disabled={loading}
-              type="submit"
-              className="btn-premium w-100 justify-content-center py-3 mb-3"
             >
-              {loading ? (
-                <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-              ) : (
-                'Create Account'
-              )}
-            </motion.button>
+              <button
+                disabled={loading}
+                type="submit"
+                className="btn-premium w-100 justify-content-center py-3 mb-3"
+              >
+                {loading ? (
+                  <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                ) : (
+                  'Create Account'
+                )}
+              </button>
+            </motion.div>
           </form>
 
           <div className="text-center my-3 text-secondary small position-relative">

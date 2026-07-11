@@ -82,7 +82,7 @@ exports.reviewSubmission = async (req, res, next) => {
     }
 
     submission.marks = marks !== undefined ? marks : submission.marks;
-    submission.feedback = feedback || submission.feedback;
+    submission.feedback = feedback !== undefined ? feedback : submission.feedback;
     submission.status = 'Reviewed';
     await submission.save();
     res.json(submission);

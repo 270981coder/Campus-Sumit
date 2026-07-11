@@ -1,4 +1,5 @@
 const Assignment = require('../models/Assignment');
+const Submission = require('../models/Submission');
 
 exports.createAssignment = async (req, res, next) => {
   try {
@@ -66,6 +67,7 @@ exports.deleteAssignment = async (req, res, next) => {
     if (!assignment) {
       return res.status(404).json({ message: 'Assignment not found' });
     }
+    await Submission.deleteMany({ assignment: req.params.id });
     await Assignment.deleteOne({ _id: req.params.id });
     res.json({ message: 'Assignment deleted' });
   } catch (error) {

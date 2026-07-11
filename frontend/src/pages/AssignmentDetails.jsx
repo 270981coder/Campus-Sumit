@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, Link2, UploadCloud, Calendar, Clock, Award, ShieldAlert, CheckCircle, ArrowLeft, RefreshCw, X } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
-import api from '../services/api';
+import api, { API_BASE_URL } from '../services/api';
 
 const AssignmentDetails = () => {
   const { id } = useParams();
@@ -206,7 +206,7 @@ const AssignmentDetails = () => {
                 {existingSubmission.fileUrl && (
                   <div className="d-flex align-items-center gap-2 mt-2">
                     <FileText size={16} className="text-secondary" />
-                    <a href={`http://localhost:5000${existingSubmission.fileUrl}`} target="_blank" rel="noreferrer" className="small text-primary text-decoration-none font-weight-bold">
+                    <a href={`${API_BASE_URL}${existingSubmission.fileUrl}`} target="_blank" rel="noreferrer" className="small text-primary text-decoration-none font-weight-bold">
                       View Submitted Document
                     </a>
                   </div>
